@@ -1,0 +1,124 @@
+import ChatBody from "./ChatBody";
+
+export default function ChatBox({ show, cancel, messages, send }) {
+  const sendAction = () => {
+    const value = document.getElementById("chatvalue").value.trim();
+
+    if (value || value.length !== 0) {
+      send(value);
+      document.getElementById("chatvalue").value = "";
+    }
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      sendAction();
+    }
+  };
+  return (
+    <div className={`chat-box ${show ? "show" : ""}`}>
+      <div className="chat-head">
+        <div
+          style={{
+            display: "flex",
+          }}
+        >
+          <img
+            src="https://d3tcb4ubx62w4o.cloudfront.net/chat_btn.png"
+            alt=""
+            width={40}
+          />
+          <div style={{ paddingLeft: "12px" }}>
+            <p
+              style={{
+                padding: "0px",
+                margin: "0px",
+                fontWeight: "700",
+                fontSize: "18px",
+              }}
+            >
+              Toppin Support Team
+            </p>
+            <p
+              style={{
+                padding: "0px",
+                margin: "0px",
+                fontWeight: "400",
+                fontSize: "14px",
+                color: "#979797",
+              }}
+            >
+              Online
+            </p>
+          </div>
+        </div>
+
+        <div style={{ padding: "10px", cursor: "pointer" }} onClick={cancel}>
+          <img
+            src="https://d3tcb4ubx62w4o.cloudfront.net/close_btn.png"
+            alt=""
+            height={12}
+          />
+        </div>
+      </div>
+      <ChatBody messages={messages} />
+
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          padding: "10px",
+        }}
+      >
+        <input
+          className="input-area"
+          id="chatvalue"
+          type="text"
+          placeholder="Type your questions here..."
+          enterKeyHint="send"
+          onKeyDown={handleKeyDown}
+          style={{
+            lineHeight: "24px",
+          }}
+        ></input>
+        <div
+          style={{ cursor: "pointer" }}
+          onClick={() => {
+            sendAction();
+          }}
+        >
+          <img
+            src="https://d3tcb4ubx62w4o.cloudfront.net/icon-send.png"
+            alt=""
+            height={15}
+          />
+        </div>
+      </div>
+      <hr
+        style={{
+          height: "1px",
+          width: "100%",
+          border: "1px solid #ECECEC",
+          margin: "0px",
+          padding: "0px",
+        }}
+      />
+
+      <p
+        style={{
+          fontWeight: "500",
+          fontSize: "12px",
+          textAlign: "center",
+          color: "#848484",
+          margin: "0px",
+          paddingBottom: "12px",
+          paddingTop: "11px",
+        }}
+      >
+        Powered by{" "}
+        <a href="" style={{ color: "#2262DB" }}>
+          Harvast
+        </a>
+      </p>
+    </div>
+  );
+}

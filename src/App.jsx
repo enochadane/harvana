@@ -1,0 +1,88 @@
+import { useEffect, useState } from "react";
+import ChatBox from "./ChatBox";
+
+function App() {
+  const [showChatBox, setShowChatBox] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [uuid, setUuid] = useState("");
+
+  async function sendMsg(msg, show = true) {
+    console.log(uuid);
+    const umsg = {
+      time: Date.now(),
+      from: "user",
+      msg: msg,
+    };
+    if (show) {
+      setMessages([...messages, umsg, {}]);
+    }
+
+    // const bmsg = await simulateAPICall();
+    let body = {
+      message: msg,
+      ...(uuid !== "" && { conversation_uuid: uuid }),
+    };
+    console.log(body);
+    const response = await fetch(
+      "https://app.dev-api.qanvass.net/dev/support",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      }
+    );
+    const result = await response.json();
+    const bmsg = {
+      time: Date.now(),
+      from: "bot",
+      msg: result.message,
+    };
+    if (show) {
+      setMessages([...messages, umsg, bmsg]);
+    } else {
+      setMessages([...messages, bmsg]);
+    }
+
+    setUuid(result.conversation_uuid);
+  }
+
+  useEffect(() => {
+    if (messages.length === 0) {
+      setMessages([{}]);
+      // console.log("sss");
+      sendMsg("hi", false);
+    } else {
+      const chatList = document.getElementById("chat-list");
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+  }, [messages]);
+
+  return (
+    <>
+      <ChatBox
+        show={showChatBox}
+        cancel={() => {
+          setShowChatBox(false);
+        }}
+        send={sendMsg}
+        messages={messages}
+      />
+      <div
+        className={`floating-button ${showChatBox ? "clicked" : ""}`}
+        onClick={() => {
+          setShowChatBox(true);
+        }}
+      >
+        <img
+          src="https://d3tcb4ubx62w4o.cloudfront.net/logo_btn.png"
+          alt=""
+          width={60}
+        />
+      </div>
+    </>
+  );
+}
+
+export default App;
