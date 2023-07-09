@@ -8,7 +8,7 @@
   <script
     type="module"
     crossorigin
-    src="https://d3tcb4ubx62w4o.cloudfront.net/v1/app-883adae2.js"
+    src="https://d3tcb4ubx62w4o.cloudfront.net/v1/chatbot.js"
   ></script>
   ...
 </head>
