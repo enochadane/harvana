@@ -23,9 +23,11 @@ export default function ChatBox({ show, cancel, messages, send }) {
           }}
         >
           <img
+            style={{ objectFit: "contain" }}
             src="https://d3tcb4ubx62w4o.cloudfront.net/chat_btn.png"
             alt=""
-            width={40}
+            width={36}
+            height={36}
           />
           <div style={{ paddingLeft: "12px" }}>
             <p
@@ -67,6 +69,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
           display: "flex",
           width: "100%",
           padding: "10px",
+          alignItems: "center",
         }}
       >
         <input
@@ -78,6 +81,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
           onKeyDown={handleKeyDown}
           style={{
             lineHeight: "24px",
+            border: "0px",
           }}
         ></input>
         <div
@@ -115,7 +119,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
         }}
       >
         Powered by{" "}
-        <a href="" style={{ color: "#2262DB" }}>
+        <a href="https://harvast.com" style={{ color: "#2262DB" }}>
           Harvast
         </a>
       </p>

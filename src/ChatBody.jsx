@@ -20,11 +20,12 @@ export default function ChatBody({ messages }) {
           key={msg.time}
           style={{ display: "flex", alignItems: "flex-start" }}
         >
-          <div style={{ paddingRight: "10px" }}>
+          <div style={{ paddingRight: "12px" }}>
             <img
               src="https://d3tcb4ubx62w4o.cloudfront.net/logo_btn.png"
               alt=""
-              height={24}
+              height={28}
+              width={28}
             />
           </div>
           <div className="bot-text">{msg.msg}</div>
