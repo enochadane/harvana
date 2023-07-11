@@ -16,7 +16,12 @@ export default function ChatBox({ show, cancel, messages, send }) {
   };
   return (
     <div className={`chat-box ${show ? "show" : ""}`}>
-      <div className="chat-head">
+      <div
+        className="chat-head"
+        style={{
+          padding: "22px 17px 22px 20px",
+        }}
+      >
         <div
           style={{
             display: "flex",
@@ -36,6 +41,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
                 margin: "0px",
                 fontWeight: "700",
                 fontSize: "18px",
+                color: "black",
               }}
             >
               Toppin Support Team
@@ -54,11 +60,15 @@ export default function ChatBox({ show, cancel, messages, send }) {
           </div>
         </div>
 
-        <div style={{ padding: "10px", cursor: "pointer" }} onClick={cancel}>
+        <div
+          style={{ paddingBottom: "12px", cursor: "pointer" }}
+          onClick={cancel}
+        >
           <img
             src="https://d3tcb4ubx62w4o.cloudfront.net/close_btn.png"
             alt=""
             height={12}
+            width={12}
           />
         </div>
       </div>
@@ -68,12 +78,12 @@ export default function ChatBox({ show, cancel, messages, send }) {
         style={{
           display: "flex",
           width: "100%",
-          padding: "10px",
+          // padding: "10px",
           alignItems: "center",
         }}
       >
         <input
-          className="input-area"
+          className="harvastinput"
           id="chatvalue"
           type="text"
           placeholder="Type your questions here..."
@@ -93,7 +103,9 @@ export default function ChatBox({ show, cancel, messages, send }) {
           <img
             src="https://d3tcb4ubx62w4o.cloudfront.net/icon-send.png"
             alt=""
-            height={15}
+            height={20}
+            width={20}
+            style={{ marginRight: "17px" }}
           />
         </div>
       </div>
@@ -119,7 +131,14 @@ export default function ChatBox({ show, cancel, messages, send }) {
         }}
       >
         Powered by{" "}
-        <a href="https://harvast.com" style={{ color: "#2262DB" }}>
+        <a
+          href="https://harvast.com"
+          style={{
+            color: "#2262DB",
+            textDecoration: "underline",
+            textDecorationColor: "#2262DB",
+          }}
+        >
           Harvast
         </a>
       </p>

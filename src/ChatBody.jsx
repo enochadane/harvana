@@ -10,7 +10,11 @@ export default function ChatBody({ messages }) {
       );
     } else if (msg.from === "user") {
       return (
-        <div key={msg.time} className="user-text">
+        <div
+          key={msg.time}
+          className="user-text"
+          style={{ fontSize: "16px", color: "#ffffff", fontWeight: "500" }}
+        >
           {msg.msg}
         </div>
       );
@@ -20,7 +24,7 @@ export default function ChatBody({ messages }) {
           key={msg.time}
           style={{ display: "flex", alignItems: "flex-start" }}
         >
-          <div style={{ paddingRight: "12px" }}>
+          <div style={{ paddingRight: "6px" }}>
             <img
               src="https://d3tcb4ubx62w4o.cloudfront.net/logo_btn.png"
               alt=""
@@ -28,7 +32,12 @@ export default function ChatBody({ messages }) {
               width={28}
             />
           </div>
-          <div className="bot-text">{msg.msg}</div>
+          <div
+            className="bot-text"
+            style={{ fontSize: "16px", color: "#848484", fontWeight: "500" }}
+          >
+            {msg.msg}
+          </div>
         </div>
       );
     }
@@ -44,7 +53,7 @@ export default function ChatBody({ messages }) {
         height: "100%",
         display: "flex",
         flexFlow: "column",
-        padding: "10px",
+        padding: "30px 20px 20px 20px",
         overflowY: "scroll",
       }}
     >

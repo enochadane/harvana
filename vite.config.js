@@ -8,10 +8,10 @@ export default defineConfig({
   plugins: [react(), cssInjectedByJsPlugin()],
   build: {
     cssCodeSplit: false,
-    // rollupOptions: {
-    //   input: {
-    //     app: "./src/main.jsx",
-    //   },
-    // },
+    rollupOptions: {
+      input: {
+        app: "./src/main.jsx",
+      },
+    },
   },
 });
