@@ -20,6 +20,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
         className="chat-head"
         style={{
           padding: "22px 17px 22px 20px",
+          lineHeight: "normal",
         }}
       >
         <div
