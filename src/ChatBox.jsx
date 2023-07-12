@@ -129,6 +129,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
           margin: "0px",
           paddingBottom: "12px",
           paddingTop: "11px",
+          lineHeight: "normal",
         }}
       >
         Powered by{" "}

@@ -142,3 +142,12 @@ input:focus {
   font-weight: 500;
   line-height: normal;
 }
+
+#chatbotavatar {
+  height: 28px;
+  width: 28px;
+  max-width: fit-content;
+  min-width: none;
+  max-height: fit-content;
+  min-height: none;
+}
