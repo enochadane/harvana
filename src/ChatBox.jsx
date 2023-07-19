@@ -45,7 +45,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
                 color: "black",
               }}
             >
-              Toppin Support Team
+              Toppin Concierge
             </p>
             <p
               style={{

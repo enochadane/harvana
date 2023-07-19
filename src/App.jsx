@@ -61,8 +61,11 @@ function App() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setShowChatBox(true);
-    }, 6000);
+      console.log(window.innerWidth);
+      if (window.innerWidth >= 1024) {
+        setShowChatBox(true);
+      }
+    }, 4000);
     return () => clearTimeout(timer);
   }, []);
 
