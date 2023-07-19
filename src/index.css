@@ -98,6 +98,14 @@ input:focus {
   margin-bottom: 8px;
 }
 
+.harvastinput:focus {
+  outline: none !important;
+  outline-width: 0 !important;
+  box-shadow: none;
+  -moz-box-shadow: none;
+  -webkit-box-shadow: none;
+}
+
 .harvastinput::placeholder {
   color: #242424;
   font-family: Inter;

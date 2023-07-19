@@ -93,6 +93,9 @@ export default function ChatBox({ show, cancel, messages, send }) {
           style={{
             lineHeight: "24px",
             border: "0px",
+            outline: "none",
+            boxShadow: "none",
+            borderColor: "transparent"
           }}
         ></input>
         <div

@@ -59,6 +59,13 @@ function App() {
     }
   }, [messages]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowChatBox(true);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <>
       <ChatBox
