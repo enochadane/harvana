@@ -24,7 +24,7 @@ jobs:
             secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}          
         - name: Interact with object storage
           run: |
-            s3cmd cp --recursive dist/ s3://harvast-temp-chatbot-website          
+            s3cmd sync --recursive dist/ s3://harvast-temp-chatbot-website
 
 
             
