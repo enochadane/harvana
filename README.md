@@ -25,3 +25,8 @@
 ```
 
 And your good to go .
+
+### Add file .env.local for local development.
+
+VITE_APP_DOMAIN=http://localhost:5173
+
