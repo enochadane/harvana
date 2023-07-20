@@ -22,5 +22,4 @@ jobs:
             bucket: ${{ env.S3_BUCKET }}
             bucket-region: ${{ env.S3_BUCKET_REGION }}
             dist-id: ${{ env.CLOUDFRONT_DISTRIBUTION_ID }}
-            invalidation: /                        
-            private: true
+            invalidation: /            
