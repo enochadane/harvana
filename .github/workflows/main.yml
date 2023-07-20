@@ -15,11 +15,16 @@ jobs:
         - name: Build
           run: yarn build
 
-        - name: Deploy
-          uses: reggionick/s3-deploy@v3
+        - name: Set up S3cmd cli tool
+          uses: s3-actions/s3cmd@v1.5.0
           with:
-            folder: dist
-            bucket: ${{ env.S3_BUCKET }}
-            bucket-region: ${{ env.S3_BUCKET_REGION }}
-            dist-id: ${{ env.CLOUDFRONT_DISTRIBUTION_ID }}
-            invalidation: /            
+            provider: aws # default is linode
+            region: 'us-west-2'
+            access_key: ${{ secrets.S3_ACCESS_KEY }}
+            secret_key: ${{ secrets.S3_SECRET_KEY }}          
+        - name: Interact with object storage
+          run: |
+            s3cmd cp --recursive dist/ s3://harvast-temp-chatbot-website          
+
+
+            
