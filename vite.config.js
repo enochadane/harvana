@@ -9,9 +9,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        entryFileNames: `assets/[name].js`,
-        chunkFileNames: `assets/[name].js`,
-        assetFileNames: `assets/[name].[ext]`
+        entryFileNames: `v1/chatbot.js`,
+        chunkFileNames: `v1/[name].js`,
+        assetFileNames: `v1/[name].[ext]`
       }
     }
   }
