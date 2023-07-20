@@ -30,3 +30,10 @@ And your good to go .
 
 VITE_APP_DOMAIN=http://localhost:5173
 
+### deploy to S3.
+This will upload to S3, and invalidate Cloudfront.
+
+```
+sh ./deploy.sh
+```
+
