@@ -3,7 +3,7 @@ import ChatBody from "./ChatBody";
 export default function ChatBox({ show, cancel, messages, send }) {
   const sendAction = () => {
     const value = document.getElementById("chatvalue").value.trim();
-
+    
     if (value || value.length !== 0) {
       send(value);
       document.getElementById("chatvalue").value = "";
@@ -30,7 +30,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
         >
           <img
             style={{ objectFit: "contain" }}
-            src="https://d3tcb4ubx62w4o.cloudfront.net/chat_btn.png"
+            src={`${import.meta.env.VITE_APP_DOMAIN}/chat_btn.png`}                          
             alt=""
             width={36}
             height={36}
@@ -66,7 +66,7 @@ export default function ChatBox({ show, cancel, messages, send }) {
           onClick={cancel}
         >
           <img
-            src="https://d3tcb4ubx62w4o.cloudfront.net/close_btn.png"
+            src={`${import.meta.env.VITE_APP_DOMAIN}/close_btn.png`}        
             alt=""
             height={12}
             width={12}
@@ -104,8 +104,8 @@ export default function ChatBox({ show, cancel, messages, send }) {
             sendAction();
           }}
         >
-          <img
-            src="https://d3tcb4ubx62w4o.cloudfront.net/icon-send.png"
+          <img            
+            src={`${import.meta.env.VITE_APP_DOMAIN}/icon-send.png`}            
             alt=""
             height={20}
             width={20}

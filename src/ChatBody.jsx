@@ -27,7 +27,7 @@ export default function ChatBody({ messages }) {
           <div style={{ paddingRight: "6px" }}>
             <img
               id="chatbotavatar"
-              src="https://d3tcb4ubx62w4o.cloudfront.net/logo_btn.png"
+              src={`${import.meta.env.VITE_APP_DOMAIN}/logo_btn.png`}              
               alt=""
               height={28}
               width={28}

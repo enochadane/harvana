@@ -8,6 +8,7 @@ function App() {
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
+  
     const umsg = {
       time: Date.now(),
       from: "user",
@@ -86,7 +87,7 @@ function App() {
         }}
       >
         <img
-          src="https://d3tcb4ubx62w4o.cloudfront.net/logo_btn.png"
+          src={`${import.meta.env.VITE_APP_DOMAIN}/logo_btn.png`}
           alt=""
           width={60}
         />
