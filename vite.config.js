@@ -7,11 +7,12 @@ export default defineConfig({
   // base: "https://d3tcb4ubx62w4o.cloudfront.net/v1/",
   plugins: [react(), cssInjectedByJsPlugin()],
   build: {
-    // cssCodeSplit: false,
-    // rollupOptions: {
-    //   input: {
-    //     app: "./src/main.jsx",
-    //   },
-    // },
-  },
+    rollupOptions: {
+      output: {
+        entryFileNames: `assets/[name].js`,
+        chunkFileNames: `assets/[name].js`,
+        assetFileNames: `assets/[name].[ext]`
+      }
+    }
+  }
 });
