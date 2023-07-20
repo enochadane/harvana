@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ChatBox from "./ChatBox";
-
+import styleFactory from "./styleFactory";
 function App() {
   const [showChatBox, setShowChatBox] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -8,7 +8,8 @@ function App() {
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
-  
+    const style = styleFactory();
+    console.log(style);
     const umsg = {
       time: Date.now(),
       from: "user",
