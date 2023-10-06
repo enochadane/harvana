@@ -14,9 +14,14 @@ function App() {
     console.log(style);
     let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
     console.log(botId);
-    const location = useLocation();
-    console.log('Location');
-    console.log(location.search);
+    try {
+      const location = useLocation();
+      console.log('Location');
+      console.log(location.search);
+    } catch (e) {
+      console.log('Error');
+      console.log(e);
+    }
     const umsg = {
       time: Date.now(),
       from: "user",
