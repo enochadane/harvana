@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
-import { useLocation } from 'react-router-dom';
 import ChatBox from "./ChatBox";
 import styleFactory from "./styleFactory";
 function App() {
   const [showChatBox, setShowChatBox] = useState(false);
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
-  const location = useLocation();
-
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
@@ -16,13 +13,6 @@ function App() {
     console.log(style);
     let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
     console.log(botId);
-    try {
-      console.log('Location');
-      console.log(location.search);
-    } catch (e) {
-      console.log('Error');
-      console.log(e);
-    }
     const umsg = {
       time: Date.now(),
       from: "user",
@@ -73,7 +63,7 @@ function App() {
       const chatList = document.getElementById("chat-list");
       chatList.scrollTop = chatList.scrollHeight;
     }
-  }, [messages, location]);
+  }, [messages]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
