@@ -6,6 +6,8 @@ function App() {
   const [showChatBox, setShowChatBox] = useState(false);
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
+  const location = useLocation();
+
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
@@ -15,7 +17,6 @@ function App() {
     let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
     console.log(botId);
     try {
-      const location = await useLocation();
       console.log('Location');
       console.log(location.search);
     } catch (e) {
