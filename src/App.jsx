@@ -7,8 +7,8 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
   const location = useLocation();
-  console.log('Test');
-  console.log(location);
+  //console.log('Test');
+  //console.log(location);
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
