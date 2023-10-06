@@ -10,9 +10,11 @@ function App() {
   async function sendMsg(msg, show = true) {
     console.log(uuid);
     const style = styleFactory();
+    console.log('Style');
     console.log(style);
     let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
     const location = useLocation();
+    console.log('Location');
     console.log(location);
     const umsg = {
       time: Date.now(),
