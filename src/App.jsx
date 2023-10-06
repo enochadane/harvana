@@ -74,7 +74,7 @@ function App() {
       const chatList = document.getElementById("chat-list");
       chatList.scrollTop = chatList.scrollHeight;
     }
-  }, [messages, location]);
+  }, [messages]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
