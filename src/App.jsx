@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from 'react-router-dom';
 import ChatBox from "./ChatBox";
 import styleFactory from "./styleFactory";
 function App() {
@@ -10,6 +11,9 @@ function App() {
     console.log(uuid);
     const style = styleFactory();
     console.log(style);
+    let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
+    const location = useLocation();
+    console.log(location);
     const umsg = {
       time: Date.now(),
       from: "user",
@@ -22,7 +26,8 @@ function App() {
     // const bmsg = await simulateAPICall();
     let body = {
       message: msg,
-      ...(uuid !== "" && { conversation_uuid: uuid }),
+      botId: botId,
+      ...(uuid !== "" && { conversation_uuid: uuid })
     };
     console.log(body);
     const response = await fetch(
