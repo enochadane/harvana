@@ -9,7 +9,7 @@ function App() {
   const location = useLocation();
 
 
-  async function sendMsg(msg, show = true) {
+  async function sendMsg(msg, location, show = true) {
     console.log(uuid);
     const style = styleFactory();
     console.log('Style');
@@ -68,12 +68,12 @@ function App() {
     if (messages.length === 0) {
       setMessages([{}]);
       // console.log("sss");
-      sendMsg("hi", false);
+      sendMsg("hi", location, false);
     } else {
       const chatList = document.getElementById("chat-list");
       chatList.scrollTop = chatList.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, location]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
