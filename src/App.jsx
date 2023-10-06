@@ -15,7 +15,7 @@ function App() {
     let botId = 'f232a3d8-4381-11ee-bd32-c2984577f01e';
     console.log(botId);
     try {
-      const location = useLocation();
+      const location = await useLocation();
       console.log('Location');
       console.log(location.search);
     } catch (e) {
