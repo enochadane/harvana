@@ -7,8 +7,7 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
   const location = useLocation();
-  //console.log('Test');
-  //console.log(location);
+
 
   async function sendMsg(msg, show = true) {
     console.log(uuid);
@@ -74,7 +73,7 @@ function App() {
       const chatList = document.getElementById("chat-list");
       chatList.scrollTop = chatList.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, location]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
