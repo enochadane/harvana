@@ -7,9 +7,10 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
   const location = useLocation();
+  console.log('Test');
+  console.log(location);
 
-
-  async function sendMsg(msg, location, show = true) {
+  async function sendMsg(msg, show = true, location = '') {
     console.log(uuid);
     const style = styleFactory();
     console.log('Style');
@@ -68,7 +69,7 @@ function App() {
     if (messages.length === 0) {
       setMessages([{}]);
       // console.log("sss");
-      sendMsg("hi", location, false);
+      sendMsg("hi", false, location);
     } else {
       const chatList = document.getElementById("chat-list");
       chatList.scrollTop = chatList.scrollHeight;
