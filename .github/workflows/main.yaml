@@ -8,6 +8,7 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
+    environment: Production
     
     steps:
         - uses: actions/checkout@v3
@@ -21,8 +22,8 @@ jobs:
         - name: Deploy to S3 and Invalidate CloudFront
           run: |
             # Set your bucket name and CloudFront distribution ID
-            BUCKET_NAME=${{ vars.S3_BUCKET }}
-            DISTRIBUTION_ID=${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+            BUCKET_NAME=${{ env.S3_BUCKET }}
+            DISTRIBUTION_ID=${{ env.CLOUDFRONT_DISTRIBUTION_ID }}
 
             # Sync files to S3
             aws s3 sync dist/ s3://$BUCKET_NAME/
@@ -32,7 +33,7 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-      BUCKET_NAME: ${{ vars.S3_BUCKET }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
       CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
 
 
