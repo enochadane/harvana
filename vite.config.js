@@ -14,5 +14,9 @@ export default defineConfig({
         assetFileNames: `v1/[name].[ext]`
       }
     }
-  }
+  },
+  define: {
+    VITE_S3_BUCKET_NAME: JSON.stringify(process.env.S3_BUCKET_NAME),
+    VITE_CLOUDFRONT_DISTRIBUTION_ID: JSON.stringify(process.env.CLOUDFRONT_DISTRIBUTION_ID),
+  },
 });
