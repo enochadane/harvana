@@ -18,5 +18,8 @@ export default defineConfig({
   define: {
     VITE_S3_BUCKET: JSON.stringify(process.env.S3_BUCKET),
     VITE_CLOUDFRONT_DISTRIBUTION_ID: JSON.stringify(process.env.CLOUDFRONT_DISTRIBUTION_ID),
+    VITE_AWS_ACCESS_KEY_ID : JSON.stringify(process.env.AWS_ACCESS_KEY_ID),
+    VITE_AWS_SECRET_ACCESS_KEY : JSON.stringify(process.env.AWS_SECRET_ACCESS_KEY),
+    VITE_AWS_REGION: JSON.stringify(process.env.AWS_REGION)
   },
 });
