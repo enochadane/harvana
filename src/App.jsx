@@ -29,12 +29,11 @@ function App() {
     };
 
     const response = await fetch(
-      "https://app.dev-api.qanvass.net/dev/support",
+      `http://${domain}/api/chat_support`,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Domain": domain,
         },
         body: JSON.stringify(body),
       }
