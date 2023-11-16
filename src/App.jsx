@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ChatBox from "./ChatBox";
-import styleFactory from "./styleFactory";
+
 function App() {
   const [showChatBox, setShowChatBox] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -29,7 +29,7 @@ function App() {
     };
 
     const response = await fetch(
-      `http://${domain}/api/chat_support`,
+      `https://${domain}/api/chat_support`,
       {
         method: "POST",
         headers: {
