@@ -6,9 +6,11 @@ function App() {
   const [messages, setMessages] = useState([]);
   const [uuid, setUuid] = useState("");
 
-  let scriptElement = document.querySelector(`script[data-uniq-id="3d4ef947-3f28-4434-a1e3-49c2a29403a7"]`);
-  let apiKey = scriptElement.getAttribute('data-api-key');
-  let domain = scriptElement.getAttribute('data-domain');
+  let scriptElement = document.querySelector(
+    `script[data-uniq-id="3d4ef947-3f28-4434-a1e3-49c2a29403a7"]`
+  );
+  let apiKey = scriptElement.getAttribute("data-api-key");
+  let domain = scriptElement.getAttribute("data-domain");
 
   async function sendMsg(msg, show = true) {
     let botApiKey = apiKey;
@@ -25,32 +27,37 @@ function App() {
     let body = {
       message: msg,
       botApiKey,
-      ...(uuid !== "" && { conversation_uuid: uuid })
+      ...(uuid !== "" && { conversation_uuid: uuid }),
     };
 
-    const response = await fetch(
-      `https://${domain}/api/chat_support`,
-      {
+    try {
+      const response = await fetch(`https://${domain}/api/chat_support`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(body),
+      });
+      const result = await response.json();
+      const bmsg = {
+        time: Date.now(),
+        from: "bot",
+        msg: result.message,
+      };
+      if (show) {
+        setMessages([...messages, umsg, bmsg]);
+      } else {
+        setMessages([...messages, bmsg]);
       }
-    );
-    const result = await response.json();
-    const bmsg = {
-      time: Date.now(),
-      from: "bot",
-      msg: result.message,
-    };
-    if (show) {
-      setMessages([...messages, umsg, bmsg]);
-    } else {
-      setMessages([...messages, bmsg]);
-    }
 
-    setUuid(result.conversation_uuid);
+      setUuid(result.conversation_uuid);
+    } catch (error) {
+      console.log("Error in sendMsg: ", error);
+      return {
+        error: true,
+        message: "An error occurred while connecting to chat_support",
+      };
+    }
   }
 
   useEffect(() => {
