@@ -11,15 +11,22 @@ export default defineConfig({
       output: {
         entryFileNames: `v1/chatbot.js`,
         chunkFileNames: `v1/[name].js`,
-        assetFileNames: `v1/[name].[ext]`
-      }
-    }
+        assetFileNames: `v1/[name].[ext]`,
+      },
+    },
   },
   define: {
     VITE_S3_BUCKET: JSON.stringify(process.env.S3_BUCKET),
-    VITE_CLOUDFRONT_DISTRIBUTION_ID: JSON.stringify(process.env.CLOUDFRONT_DISTRIBUTION_ID),
-    VITE_AWS_ACCESS_KEY_ID : JSON.stringify(process.env.AWS_ACCESS_KEY_ID),
-    VITE_AWS_SECRET_ACCESS_KEY : JSON.stringify(process.env.AWS_SECRET_ACCESS_KEY),
-    VITE_AWS_REGION: JSON.stringify(process.env.AWS_REGION)
+    VITE_CLOUDFRONT_DISTRIBUTION_ID: JSON.stringify(
+      process.env.CLOUDFRONT_DISTRIBUTION_ID
+    ),
+    VITE_AWS_ACCESS_KEY_ID: JSON.stringify(process.env.AWS_ACCESS_KEY_ID),
+    VITE_AWS_SECRET_ACCESS_KEY: JSON.stringify(
+      process.env.AWS_SECRET_ACCESS_KEY
+    ),
+    VITE_AWS_REGION: JSON.stringify(process.env.AWS_REGION),
+  },
+  server: {
+    cors: true,
   },
 });
