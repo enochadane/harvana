@@ -31,7 +31,7 @@ function App() {
     };
 
     try {
-      const response = await fetch(`https://${domain}/api/chat_sup_port`, {
+      const response = await fetch(`https://${domain}/api/chat_support`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
