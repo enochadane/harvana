@@ -30,7 +30,7 @@ function App() {
       ...(uuid !== "" && { conversation_uuid: uuid }),
     };
 
-    console.log(body, "chat_support req body");
+    console.log(domain, JSON.stringify(body), "chat_support req body");
 
     try {
       const response = await fetch(`https://${domain}/api/chat_support`, {
