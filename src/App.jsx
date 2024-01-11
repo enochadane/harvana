@@ -40,6 +40,8 @@ function App() {
         },
         body: JSON.stringify(body),
       });
+      console.log(response, "chat_support api response");
+      
       const result = await response.json();
       const bmsg = {
         time: Date.now(),
